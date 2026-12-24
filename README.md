@@ -115,12 +115,15 @@ Empirically validated on Apple Silicon (`Darwin arm64`) against local **SearXNG*
 ## Quick Start
 
 ### 1. Install Plugin
+Build from source and add the checkout to your DeepSeek Harness `web` profile (requires `pnpm`):
 ```bash
-# In your DeepSeek Harness workspace:
-pnpm add dsh-webstack
-# or via npm
-npm install dsh-webstack
+git clone https://github.com/QuantumKuba/dsh-webstack.git
+cd dsh-webstack
+pnpm install
+pnpm run build
+npx @deepseek-ai/dsh@0.2.0-rc.2 plugin --profile web add "$PWD"
 ```
+The profile links to the checkout, so keep the folder in place. The harness version is pinned because newer releases (0.3 and later) are outside the [supported range](docs/compatibility.md).
 
 ### 2. Configure SearXNG & Scrapling
 * **SearXNG**: Deploy via Docker Compose with JSON enabled on `http://127.0.0.1:8080` (see [SearXNG Setup Guide](docs/searxng-setup.md)).
@@ -129,24 +132,21 @@ npm install dsh-webstack
   pip install "scrapling[stealth]" && playwright install chromium
   ```
 
-### 3. Mount Cordis Patch Layer
-Apply `cordis.patch.yml` to your DeepSeek Harness profile to connect `ctx.web`:
+### 3. Configure & Start
+`plugin add` already applied the bundled `cordis.patch.yml`, which connects `ctx.web` to both providers. To change settings, such as the Python binary, override the `dsh-webstack` entry in `~/.dsh/profiles/web/cordis.patch.yml` (replace the empty `[]`):
 ```yaml
-- id: web
+- id: dsh-webstack
   config:
-    searchProvider: searxng
-    fetchProvider: scrapling
-
-- insert:
-    - id: dsh-webstack
-      name: dsh-webstack
-      config:
-        searxng:
-          baseURL: http://127.0.0.1:8080
-        scrapling:
-          pythonBinary: python3
-          enableDynamicFallback: true
-          enableStealthFallback: true
+    searxng:
+      baseURL: http://127.0.0.1:8080
+    scrapling:
+      pythonBinary: python3
+      enableDynamicFallback: true
+      enableStealthFallback: true
+```
+Then start the harness:
+```bash
+npx @deepseek-ai/dsh@0.2.0-rc.2 web
 ```
 
 ---

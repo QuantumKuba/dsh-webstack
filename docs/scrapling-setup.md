@@ -81,13 +81,12 @@ Verify Playwright browser availability:
 You can inform `dsh-webstack` where your Python binary is located through either configuration or environment variables:
 
 ### Option A: Via `cordis.patch.yml` (Recommended)
+In your profile's patch file, `~/.dsh/profiles/web/cordis.patch.yml`:
 ```yaml
-- insert:
-    - id: dsh-webstack
-      name: dsh-webstack
-      config:
-        scrapling:
-          pythonBinary: /Users/kuba/.venvs/scrapling/bin/python3
+- id: dsh-webstack
+  config:
+    scrapling:
+      pythonBinary: /Users/kuba/.venvs/scrapling/bin/python3
 ```
 
 ### Option B: Via Environment Variable

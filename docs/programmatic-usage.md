@@ -6,10 +6,16 @@ While `dsh-webstack` is engineered as a plugin for **DeepSeek Harness** (`ctx.we
 
 ## 1. Installation
 
+Build from source, then install the checkout into your project:
+
 ```bash
-pnpm add dsh-webstack
-# or
-npm install dsh-webstack
+git clone https://github.com/QuantumKuba/dsh-webstack.git
+cd dsh-webstack
+pnpm install
+pnpm run build
+
+# In your own project:
+npm install /path/to/dsh-webstack
 ```
 
 ---
