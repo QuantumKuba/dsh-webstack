@@ -66,7 +66,7 @@ jobs:
       - name: Install Scrapling sidecar dependencies
         run: |
           python -m venv "$RUNNER_TEMP/scrapling"
-          "$RUNNER_TEMP/scrapling/bin/pip" install "scrapling[fetchers]"
+          "$RUNNER_TEMP/scrapling/bin/pip" install "scrapling[fetchers]<0.5"
           echo "SCRAPLING_PYTHON=$RUNNER_TEMP/scrapling/bin/python" >> "$GITHUB_ENV"
 
       - name: Start SearXNG with the JSON API enabled

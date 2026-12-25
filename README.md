@@ -129,7 +129,7 @@ The profile links to the checkout, so keep the folder in place. The harness vers
 * **SearXNG**: Deploy via Docker Compose with JSON enabled on `http://127.0.0.1:8080` (see [SearXNG Setup Guide](docs/searxng-setup.md)).
 * **Scrapling**: Install into a virtual environment with stealth extras (see [Scrapling Setup Guide](docs/scrapling-setup.md)):
   ```bash
-  pip install "scrapling[stealth]" && playwright install chromium
+  pip install "scrapling[fetchers]<0.5" && playwright install chromium
   ```
 
 ### 3. Configure & Start

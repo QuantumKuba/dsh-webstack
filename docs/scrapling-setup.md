@@ -43,7 +43,7 @@ Install Scrapling along with its stealth and browser automation extras:
 
 ```bash
 pip install --upgrade pip
-pip install "scrapling[stealth]"
+pip install "scrapling[fetchers]<0.5"
 ```
 
 ### Step 3: Install Playwright Chromium
